@@ -8,17 +8,19 @@
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
+	
+	let nomes: [String] = ["Paulo", "Maria", "Eduardo", "Luiz", "Leticia", "Guilherme", "Isabela", "Fernanda", "Caio", "Ana", "Mariana", "Pedro", "Marcos", "Paulo"]
+	
+	var body: some View {
+		List {
+			ForEach(nomes, id:\.self) { nome in
+				ListCard(nome: nome, letra: "a")
+			}
+		}
+		
+	}
 }
 
 #Preview {
-    ContentView()
+	ContentView()
 }
